@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Add Student</title>
+
+<style>
+body{font-family:Arial;background:#f4f6f9;}
+.container{width:450px;margin:auto;margin-top:50px;background:white;padding:30px;border-radius:10px;}
+input{width:100%;padding:10px;margin-bottom:10px;}
+button{width:100%;padding:12px;background:green;color:white;border:none;}
+.error{color:red;font-weight:bold;text-align:center;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Add Student</h2>
+
+<!-- ❌ ERROR MESSAGE -->
+<p class="error" th:if="${error}" th:text="${error}"></p>
+
+<form th:action="@{/save}" th:object="${student}" method="post">
+
+<label>Name</label>
+<input type="text" th:field="*{name}" required>
+
+<label>Department</label>
+<input type="text" th:field="*{department}" required>
+
+<label>Marks (0 - 100)</label>
+<input type="number" th:field="*{marks}" required>
+
+<button type="submit">Save</button>
+
+</form>
+
+<a href="/view">Back</a>
+
+</div>
+
+</body>
+</html>
